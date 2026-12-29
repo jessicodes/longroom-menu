@@ -4,6 +4,8 @@
   <?php
     // connect to db via notorm/pdo
     include_once($_SERVER['DOCUMENT_ROOT']."/db/db_connect.php");
+    include_once("/actions/create_beers_json.php");
+    include_once("/actions/create_breweries_json.php");
   ?>
   <meta charset="UTF-8">
   <link rel="stylesheet" media="screen" href="/resources/css/layout.css" type="text/css" />
@@ -265,7 +267,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vue-router/2.5.3/vue-router.min.js"></script>
 
 <!-- Vue Select -->
-<script src="https://unpkg.com/vue-select@latest"></script>
+<script src="https://unpkg.com/vue-select@2.6.4"></script>
 
 <!-- Axios :: XMLHttpRequests -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.16.1/axios.js"></script>

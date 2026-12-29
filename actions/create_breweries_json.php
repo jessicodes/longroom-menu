@@ -10,6 +10,6 @@ $beers = array_map('iterator_to_array', iterator_to_array($beers));
 $beers = array_values($beers);
 $beers_json = json_encode($beers);
 
-$file = fopen("../resources/data/breweries.json", "w") or die("Unable to open file!");
+$file = fopen($_SERVER['DOCUMENT_ROOT']."/resources/data/breweries.json", "w") or die("Unable to open file!");
 fwrite($file, $beers_json);
 fclose($file);

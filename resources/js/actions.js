@@ -29,8 +29,8 @@ function init_show_edit_options() {
  */
 function init_draft_list_sticky() {
   var menuHeight = $('.activeMenu-wrapper').height() + 15;
-  console.log(menuHeight);
-  console.log($(window).height());
+  //console.log(menuHeight);
+  //console.log($(window).height());
   if (menuHeight > 50
     && menuHeight <= $(window).height() ) {
     $('.activeMenu').addClass('sticky');
