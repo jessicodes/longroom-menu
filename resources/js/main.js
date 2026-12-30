@@ -35,7 +35,8 @@ const BuildMenu = {
     },
     getBeers() {
       this.loading = true;
-      axios.get(beerListJson).then(response => {
+      // skip the browser cache, so deleted beers don't linger in the list
+      axios.get(beerListJson, { params: { t: Date.now() } }).then(response => {
         this.beers = response.data;
         this.loading = false;
       }).catch(error => {
@@ -96,6 +97,8 @@ const AddBeer = {
   data: () => ({
     errors:[],
     beer: [],
+    savedName: '',
+    deleting: false,
     attemptSubmit: false,
     postStatus: false,
     breweryOptions: [],
@@ -135,6 +138,7 @@ const AddBeer = {
           'beer_id': beer_id
         }).then(response => {
           this.beer = response.data.beer;
+          this.savedName = response.data.beer.name;
         }).catch(error => {
           console.log(error)
         });
@@ -175,6 +179,27 @@ const AddBeer = {
         }
       }).catch(error => {
         console.log(error.response);
+      });
+    },
+    deleteBeer () {
+      if (!confirm('Are you sure you want to delete ' + this.savedName + '?\n\nIt will also be removed from the Draft List if it is on there. This cannot be undone.')) {
+        return;
+      }
+      this.deleting = true;
+      this.errors = [];
+      axios.post('/actions/delete_beer.php', {
+        'beer_id': this.beer.id
+      }).then(response => {
+        if (response.data.error === false) {
+          this.$router.push({ name: 'BuildMenu' });
+          return;
+        }
+        this.deleting = false;
+        this.errors = [response.data.error || 'The beer could not be deleted.'];
+      }).catch(error => {
+        console.log(error);
+        this.deleting = false;
+        this.errors = ['The beer could not be deleted.'];
       });
     },
     startOver () {

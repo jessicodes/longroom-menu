@@ -2,7 +2,14 @@
 .edit {
     &__icon {
         position: absolute;
-        border-radius: 50%;
+        display: flex;
+        // pencil stays put on the right, label opens to its left
+        flex-direction: row-reverse;
+        align-items: center;
+        background: #fff;
+        border-radius: 12px;
+        color: $gray-color;
+        cursor: pointer;
         box-shadow: 0 0 3px rgba(12,12,13,0.3);
         padding: 0.6rem;
         font-size: 12px;
@@ -18,17 +25,33 @@
 
         .activeBeer & {
             top: 1px;
-            left: -25px;
+            right: calc(100% + 1px);
         }
 
         .draftDetail:hover &,
         .activeBeer:hover & {
-            opacity: 0.5;
+            opacity: 1;
         }
 
         &:hover {
             box-shadow: 0 0 3px rgba(12,12,13,0.7);
-            opacity: 1 !important;
+            color: $body-color;
+        }
+    }
+
+    // Only shown while hovering the beer
+    &__label {
+        display: none;
+        font-family: $san-serif-font;
+        font-style: normal;
+        font-size: 1.2rem;
+        line-height: 1;
+        margin-right: 0.6rem;
+        white-space: nowrap;
+
+        .draftDetail:hover &,
+        .activeBeer:hover & {
+            display: block;
         }
     }
 

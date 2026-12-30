@@ -21,6 +21,10 @@ if (!empty($beer_ids)) {
   $beer_ids = explode(',', $beer_ids);
   foreach ($beer_ids as $beer_id) {
     $beer = $db->library->beer[$beer_id];
+    // skip beers that have since been deleted
+    if (!$beer) {
+      continue;
+    }
     $beers[] = array(
       'id' => $beer["id"],
       'name' => $beer["name"],

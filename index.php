@@ -88,7 +88,10 @@
             <label for="description">Description</label><br />
             <textarea class="form-control" name="description" id="description" rows="5" v-model="beer.description"></textarea>
           </div>
-          <button type="submit" class="button">Save Beer</button>
+          <div class="form-actions">
+            <button type="submit" class="button">Save Beer</button>
+            <button type="button" class="delete-link" v-if="beer.id" v-bind:disabled="deleting" v-on:click="deleteBeer"><span class="delete-link__icon" aria-hidden="true">&times;</span>Delete Beer</button>
+          </div>
         </form>
       </div>
       <div v-if="postStatus">
@@ -199,7 +202,7 @@
               <li><router-link :to="{ name: 'EditBrewery', params: { id: beer.brewery.id }}">Edit Brewery</router-link></li>
             </ul>
           </div>
-          <i class="fa fa-pencil js-show-edit-options edit__icon" aria-hidden="true"></i>
+          <span class="js-show-edit-options edit__icon"><i class="fa fa-pencil" aria-hidden="true"></i><span class="edit__label">Edit beer/brewery</span></span>
           <!-- /Edit Options -->
 
         </article>
@@ -224,7 +227,7 @@
                     <li><a v-on:click="removeBeer(index)">Remove Beer</a></li>
                   </ul>
                 </div>
-                <i class="fa fa-pencil js-show-edit-options edit__icon" aria-hidden="true"></i>
+                <span class="js-show-edit-options edit__icon"><i class="fa fa-pencil" aria-hidden="true"></i><span class="edit__label">Edit beer/brewery</span></span>
                 <!-- /Edit Options -->
 
                 <div class="activeBeer__col activeBeer__col--1">
